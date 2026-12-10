@@ -1,5 +1,6 @@
 // DiscogsEnvironment.swift
 // Environment integration for Discogs API
+#if canImport(SwiftUI)
 import SwiftUI
 
 private struct DiscogsKey: EnvironmentKey {
@@ -22,3 +23,4 @@ public extension View {
         environment(\.discogs, Discogs(token: token))
     }
 }
+#endif

@@ -436,7 +436,7 @@ struct ModelsTests {
         }
         """.data(using: .utf8)!
         
-        let label = try createDecoder().decode(Label.self, from: json)
+        let label = try createDecoder().decode(RecordLabel.self, from: json)
         
         #expect(label.id == 401)
         #expect(label.name == "Blue Note Records")
@@ -635,7 +635,7 @@ struct ModelsTests {
         }
         """.data(using: .utf8)!
         
-        let image = try createDecoder().decode(Image.self, from: json)
+        let image = try createDecoder().decode(DiscogsImage.self, from: json)
         
         #expect(image.type == "primary")
         #expect(image.uri == "https://i.discogs.com/image.jpg")

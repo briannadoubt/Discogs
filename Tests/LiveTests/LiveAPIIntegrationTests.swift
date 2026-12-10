@@ -244,7 +244,7 @@ struct LiveAPIIntegrationTests {
         } catch let error as DiscogsError {
             // Verify we get the correct error type
             switch error {
-            case .httpError(let statusCode):
+            case .httpError(let statusCode, _):
                 if statusCode == 404 {
                     print("✅ Correctly received 404 error for invalid artist ID")
                 } else {
