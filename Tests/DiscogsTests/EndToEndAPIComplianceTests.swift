@@ -922,13 +922,13 @@ struct EndToEndAPIComplianceTests {
         let databaseService = DatabaseService(httpClient: mockClient)
         
         // Test HTTP error handling
-        await mockClient.setMockError(DiscogsError.httpError(404))
+        await mockClient.setMockError(DiscogsError.httpError(404, ""))
         
         do {
             _ = try await databaseService.getArtist(id: 999999)
             #expect(Bool(false), "Should have thrown HTTP 404 error")
         } catch let error as DiscogsError {
-            if case .httpError(let statusCode) = error {
+            if case .httpError(let statusCode, _) = error {
                 #expect(statusCode == 404)
             } else {
                 #expect(Bool(false), "Expected httpError case")

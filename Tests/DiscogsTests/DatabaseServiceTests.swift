@@ -253,7 +253,7 @@ struct DatabaseServiceTests {
         await mockClient.setMockResponse(json: labelJson)
         
         // When
-        let label: Label = try await mockClient.performMockRequest(endpoint: "labels/555")
+        let label: RecordLabel = try await mockClient.performMockRequest(endpoint: "labels/555")
         
         // Then
         #expect(label.id == 555)

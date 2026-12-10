@@ -344,7 +344,7 @@ public class Authentication {
     /// Public method to encode URI components for OAuth signatures
     /// 
     /// This method encodes strings according to RFC 3986 for use in OAuth signatures.
-    /// All characters except unreserved characters (A-Z, a-z, 0-9, -, ., _, ~, /) 
+    /// All characters except unreserved characters (A-Z, a-z, 0-9, -, ., _, ~) 
     /// are percent-encoded.
     /// - Parameter string: The string to encode
     /// - Returns: The percent-encoded string
@@ -355,7 +355,7 @@ public class Authentication {
     /// Generate HMAC-SHA1 signature
     /// 
     /// Creates an HMAC-SHA1 signature using the provided data and key.
-    /// The signature is base64-encoded and padding characters are removed.
+    /// The signature is base64-encoded.
     /// - Parameters:
     ///   - data: The data to sign
     ///   - key: The signing key

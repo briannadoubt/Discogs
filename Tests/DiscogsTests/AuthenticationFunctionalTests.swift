@@ -155,8 +155,9 @@ struct AuthenticationFunctionalTests {
         )
         
         // Then
-        #expect(signature.isEmpty == false)
-        #expect(signature.contains("=") == false) // Base64 encoded signature shouldn't contain = padding when properly encoded
+        // Computed independently from RFC 5849; padding must be kept. Also covers the
+        // pure Swift HMAC-SHA1 used on Linux.
+        #expect(signature == "0yj690D/xrWNVG2PoHmRyHHyXUM=")
     }
     
     @Test("OAuth parameter encoding")
@@ -174,7 +175,7 @@ struct AuthenticationFunctionalTests {
         
         // Then
         #expect(encodedParams.contains("oauth_consumer_key=test%20key%20with%20spaces"))
-        #expect(encodedParams.contains("oauth_callback=https%3A//myapp.com/callback%3Fparam%3Dvalue%26other%3Ddata"))
+        #expect(encodedParams.contains("oauth_callback=https%3A%2F%2Fmyapp.com%2Fcallback%3Fparam%3Dvalue%26other%3Ddata"))
         #expect(encodedParams.contains("special_chars=caf%C3%A9%20%26%20bar"))
     }
     

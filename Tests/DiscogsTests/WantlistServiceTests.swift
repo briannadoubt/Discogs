@@ -307,7 +307,7 @@ struct WantlistServiceTests {
         let invalidUsername = "nonexistentuser"
 
         // Simulate 404 error
-        let expectedError = DiscogsError.httpError(404)
+        let expectedError = DiscogsError.httpError(404, "")
         await mockHTTPClient.setErrorToThrow(expectedError)
         await mockHTTPClient.setShouldThrowError(true)
 
@@ -316,7 +316,7 @@ struct WantlistServiceTests {
             let _ = try await service.getWantlist(username: invalidUsername)
             #expect(Bool(false), "Expected an error to be thrown")
         } catch let error as DiscogsError {
-            #expect(error == DiscogsError.httpError(404))
+            #expect(error == DiscogsError.httpError(404, ""))
         } catch {
             #expect(Bool(false), "Unexpected error type: \(error)")
         }
